@@ -3,6 +3,8 @@ Link to repository: https://github.com/Lyn-tech404/dcit201-assignment-2-php-2246
 c.1. How to run Question 1:php index.php
    2. How to run Question 2: php index.php
    3. How to run Question 3: php index.php
+   4. How to run Question 4:php index.php
+
 
 
 
@@ -63,6 +65,30 @@ Total of all fees: GHS 10.50
 
 Invalid Mobile Money rejected: Phone number must be 10 digits starting with 0.
 
+ 4. Output for Question 4:=== CSV Export ===
+Student ID,Name,Score
+22469044,Kwame Mensah,85.5
+22469051,Ama Boateng,74
+22469089,Kofi Owusu,62.5
+Total records: 3 | Generated on 2026-12-28
+
+=== Markdown Export ===
+# DCIT 201 Lab Scores
+
+| Student ID | Name | Score |
+| --- | --- | --- |
+| 22469044 | Kwame Mensah | 85.5 |
+| 22469051 | Ama Boateng | 74 |
+| 22469089 | Kofi Owusu | 62.5 |
+
+*Total records: 3 | Generated on 2026-12-28*
+
+Saved CSV report to: output/dcit201_scores.csv
+Saved Markdown report to: output/dcit201_scores.md
+
+Instantiating ReportExporter blocked: Cannot instantiate abstract class ReportExporter
+
+
 
 
 e. 1. Answer to Question 1:## Question 1: Encapsulation (`private` vs `readonly`)
@@ -96,6 +122,19 @@ This works through **runtime polymorphism** (dynamic dispatch). Because `checkou
 ### Adding a New Payment Type (e.g., Gift Voucher)
 * **What you would need to add:** Create a new class (e.g., `GiftVoucher.php`) that implements `PaymentMethod` (`class GiftVoucher implements PaymentMethod`) and defines its own `getName()` and `getFee(float $amount)` methods, then instantiate and pass a `GiftVoucher` object into the checkout flow.
 * **What you would NOT need to change:** You would not need to modify the `PaymentMethod` interface, the `checkout()` function, or any of the existing payment classes (`MobileMoney`, `CardPayment`, `CashPayment`, `BankTransfer`).
+
+ 4. Answer to README Question 4:## Question 4: Abstraction (`ReportExporter`)
+
+### Why `export()` is `final` while `formatHeader()` and `formatRow()` are `abstract`
+This follows the **Template Method** design pattern:
+* **`final public function export(array $rows)`:** Locks down the overall algorithm and sequence of steps (build header from keys $\rightarrow$ format every row $\rightarrow$ append footer with record count). Making it `final` guarantees that no subclass can accidentally skip the header, reorder the sections, or omit the footer.
+* **`abstract` `formatHeader()` and `formatRow()`:** `ReportExporter` knows *when* the header and rows must be formatted, but not *how* each specific format should look (comma-separated vs. Markdown table pipes). Declaring them `abstract` forces every concrete subclass to provide its own formatting implementation before it can be instantiated.
+
+### Comparing the Roles of Interface, Abstract Class, and Trait
+* **Interface (`Exportable`):** Defines the **public contract** ("what" an exporter must be able to do). It guarantees to outside functions like `saveReport()` that any `Exportable` object has `export()` and `getFileExtension()`, without dictating how they are built internally.
+* **Abstract Class (`ReportExporter`):** Serves as the **shared structural base** ("is-a" relationship) that holds common state (`$title`, `$date`), implements the shared `export()` workflow and `formatFooter()`, and leaves format-specific steps (`formatHeader()`, `formatRow()`) for child classes to complete.
+* **Trait (`Timestampable`):** Provides **reusable horizontal behavior** (`stamp(string $date)`). Unlike an abstract class, a trait is not part of the inheritance hierarchy—it simply injects utility methods into any class that needs timestamp formatting without forcing single-inheritance constraints.
+
 
 
 f. I used AI to help me understand some code syntaxes that were new to me and why I was getting some errors.
