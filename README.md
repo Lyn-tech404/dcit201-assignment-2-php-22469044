@@ -2,6 +2,8 @@
 Link to repository: https://github.com/Lyn-tech404/dcit201-assignment-2-php-22469044.git
 c.1. How to run Question 1:php index.php
    2. How to run Question 2: php index.php
+   3. How to run Question 3: php index.php
+
 
 
 d.output of question 1:Invalid ID rejected: Student ID must be exactly 8 digits.
@@ -51,6 +53,16 @@ SmartPhone instanceof Product: True
 Direct parent of SmartPhone: ElectronicItem
 Parent of ElectronicItem: Product
 
+ 3. output of Question 3:=== Checkout Summary (Amount: GHS 200.00) ===
+Method: MTN Mobile Money (0241234567) | Amount: GHS 200.00 | Fee: GHS 2.00 | Total: GHS 202.00
+Method: Card (**** 0366) | Amount: GHS 200.00 | Fee: GHS 5.00 | Total: GHS 205.00
+Method: Cash | Amount: GHS 200.00 | Fee: GHS 0.00 | Total: GHS 200.00
+Method: Bank Transfer (GCB Bank) | Amount: GHS 200.00 | Fee: GHS 3.50 | Total: GHS 203.50
+
+Total of all fees: GHS 10.50
+
+Invalid Mobile Money rejected: Phone number must be 10 digits starting with 0.
+
 
 
 e. 1. Answer to Question 1:## Question 1: Encapsulation (`private` vs `readonly`)
@@ -75,6 +87,16 @@ e. 1. Answer to Question 1:## Question 1: Encapsulation (`private` vs `readonly`
 Fatal error: Cannot override final method Product::getSku() in FoodItem.php on line 25
 Explanation:
 In Product, getSku() is declared with the final keyword (final public function getSku()). Marking a method as final prevents any child class from overriding or changing its implementation, guaranteeing that every product's SKU is always retrieved in the exact same unmodified way across the entire hierarchy.
+
+  3. Answer to Question 3:## Question 3: Polymorphism (`PaymentMethod` Interface)
+
+### How `checkout()` gives a different result for each object without changing its code
+This works through **runtime polymorphism** (dynamic dispatch). Because `checkout()` type-hints the `PaymentMethod` interface (`PaymentMethod $method`), it only relies on the contract guaranteeing that `$method` has `getName()` and `getFee(float $amount)` methods. At runtime, PHP inspects the actual object passed in (whether `MobileMoney`, `CardPayment`, `CashPayment`, or `BankTransfer`) and calls that specific class's version of `getName()` and `getFee()`. Each object encapsulates its own fee formula, so `checkout()` simply delegates the work to the object rather than checking types with `if`, `switch`, or `instanceof`.
+
+### Adding a New Payment Type (e.g., Gift Voucher)
+* **What you would need to add:** Create a new class (e.g., `GiftVoucher.php`) that implements `PaymentMethod` (`class GiftVoucher implements PaymentMethod`) and defines its own `getName()` and `getFee(float $amount)` methods, then instantiate and pass a `GiftVoucher` object into the checkout flow.
+* **What you would NOT need to change:** You would not need to modify the `PaymentMethod` interface, the `checkout()` function, or any of the existing payment classes (`MobileMoney`, `CardPayment`, `CashPayment`, `BankTransfer`).
+
 
 f. I used AI to help me understand some code syntaxes that were new to me and why I was getting some errors.
 
