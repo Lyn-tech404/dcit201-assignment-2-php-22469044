@@ -1,6 +1,7 @@
 <?php
-
 declare(strict_types=1);
+
+//Name: Aillyn Obeng Ansong - ID: 22469044
 
 require_once 'Exportable.php';
 require_once 'Timestampable.php';
